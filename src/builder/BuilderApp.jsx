@@ -40,6 +40,7 @@ export default function BuilderApp() {
                         category={activeTab}
                         parts={currentParts}
                         currentPart={selectedParts[activeTab]}
+                        selectedParts={selectedParts}
                         onSelectPart={handleSelectPart}
                     />
                 </div>
