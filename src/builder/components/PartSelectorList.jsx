@@ -2,35 +2,29 @@ import React from 'react';
 
 export default function PartSelectorList({ category, parts, currentPart, onSelectPart }) {
     return (
-        <div style={styles.container}>
-            <h2 style={styles.heading}>{category} 선택</h2>
-            <div style={styles.list}>
+        <div style={styles.rightColumn}>
+            <div style={styles.listHeader}>현재 선택된 부품 종류 : {category}</div>
+            <div style={styles.scrollArea}>
                 {parts.map((part) => {
                     const isChosen = currentPart?.id === part.id;
                     return (
                         <div
                             key={part.id}
+                            onClick={() => onSelectPart(category, part)}
                             style={{
-                                ...styles.row,
-                                borderColor: isChosen ? '#2563eb' : '#e2e8f0',
+                                ...styles.partItem,
                                 backgroundColor: isChosen ? '#eff6ff' : '#fff',
                             }}
                         >
                             <div>
-                                <div style={styles.partName}>{part.name}</div>
-                                {part.socket && (
-                                    <span style={styles.socketBadge}>소켓: {part.socket}</span>
-                                )}
+                                <div style={styles.partTitle}>
+                                    {isChosen ? '★' : '☆'} {part.name}
+                                </div>
+                                <div style={styles.partSub}>
+                                    {part.socket ? `지원 소켓: ${part.socket}` : '표준 규격 호환 부품'}
+                                </div>
                             </div>
-                            <div style={styles.right}>
-                                <strong style={styles.price}>{part.price.toLocaleString()}원</strong>
-                                <button
-                                    style={isChosen ? styles.selectedBtn : styles.selectBtn}
-                                    onClick={() => onSelectPart(category, part)}
-                                >
-                                    {isChosen ? '선택됨' : '담기'}
-                                </button>
-                            </div>
+                            <strong style={styles.partPrice}>{part.price.toLocaleString()}원</strong>
                         </div>
                     );
                 })}
@@ -40,48 +34,36 @@ export default function PartSelectorList({ category, parts, currentPart, onSelec
 }
 
 const styles = {
-    container: {
-        border: '1px solid #e2e8f0',
-        borderRadius: '12px',
-        padding: '20px',
-        backgroundColor: '#fff',
+    rightColumn: {
+        border: '1px solid #cbd5e1',
+        borderRadius: '4px',
+        padding: '16px',
+        display: 'flex',
+        flexDirection: 'column',
+        overflow: 'hidden',
     },
-    heading: { margin: '0 0 16px', fontSize: '18px' },
-    list: { display: 'flex', flexDirection: 'column', gap: '12px' },
-    row: {
+    listHeader: {
+        fontSize: '13px',
+        fontWeight: 'bold',
+        color: '#334155',
+        paddingBottom: '12px',
+        borderBottom: '1px solid #e2e8f0',
+        marginBottom: '8px',
+    },
+    scrollArea: {
+        flex: 1,
+        overflowY: 'auto',
+        paddingRight: '6px',
+    },
+    partItem: {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        padding: '16px',
-        border: '2px solid #e2e8f0',
-        borderRadius: '10px',
-    },
-    partName: { fontWeight: 'bold', fontSize: '15px', marginBottom: '4px' },
-    socketBadge: {
-        fontSize: '12px',
-        backgroundColor: '#e2e8f0',
-        padding: '2px 8px',
-        borderRadius: '4px',
-        color: '#475569',
-    },
-    right: { display: 'flex', alignItems: 'center', gap: '16px' },
-    price: { fontSize: '16px' },
-    selectBtn: {
-        backgroundColor: '#0f172a',
-        color: '#fff',
-        border: 'none',
-        padding: '8px 16px',
-        borderRadius: '6px',
+        padding: '14px 10px',
+        borderBottom: '1px solid #f1f5f9',
         cursor: 'pointer',
-        fontWeight: 'bold',
     },
-    selectedBtn: {
-        backgroundColor: '#2563eb',
-        color: '#fff',
-        border: 'none',
-        padding: '8px 16px',
-        borderRadius: '6px',
-        cursor: 'pointer',
-        fontWeight: 'bold',
-    },
+    partTitle: { fontSize: '14px', fontWeight: 'bold', marginBottom: '4px' },
+    partSub: { fontSize: '12px', color: '#94a3b8' },
+    partPrice: { fontSize: '14px', color: '#1e293b' },
 };

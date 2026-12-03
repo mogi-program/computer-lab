@@ -6,13 +6,16 @@ import ProductCard from './components/ProductCard';
 import CartSidebar from './components/CartSidebar';
 
 export default function ShopApp() {
-    const [selectedCategory, setSelectedCategory] = useState('전체');
+    const [searchTerm, setSearchTerm] = useState('');
+    const [query, setQuery] = useState('');
     const [cart, setCart] = useState([]);
+    const [showCart, setShowCart] = useState(false);
 
-    const filteredProducts =
-        selectedCategory === '전체'
-            ? PREBUILT_PCS
-            : PREBUILT_PCS.filter((pc) => pc.category === selectedCategory);
+    const filteredProducts = PREBUILT_PCS.filter(
+        (pc) =>
+            pc.name.toLowerCase().includes(query.toLowerCase()) ||
+            pc.specs.toLowerCase().includes(query.toLowerCase())
+    );
 
     const handleAddToCart = (product) => {
         setCart((prev) => {
@@ -24,6 +27,7 @@ export default function ShopApp() {
             }
             return [...prev, { ...product, qty: 1 }];
         });
+        alert(`'${product.name}' 상품이 장바구니에 담겼습니다.`);
     };
 
     const handleRemoveItem = (id) => {
@@ -33,23 +37,30 @@ export default function ShopApp() {
     const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
     return (
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '24px', fontFamily: 'sans-serif' }}>
-            <ShopHeader cartCount={totalCount} />
-            <CategoryFilter
-                selectedCategory={selectedCategory}
-                onSelectCategory={setSelectedCategory}
-            />
-            <div style={{ display: 'grid', gridTemplateColumns: '2.5fr 1fr', gap: '24px' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
-                    {filteredProducts.map((product) => (
-                        <ProductCard key={product.id} product={product} onAddToCart={handleAddToCart} />
-                    ))}
+        <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 20px 60px', fontFamily: 'sans-serif' }}>
+            <ShopHeader cartCount={totalCount} onToggleCart={() => setShowCart((prev) => !prev)} />
+
+            {showCart && (
+                <div style={{ marginBottom: '24px' }}>
+                    <CartSidebar
+                        cart={cart}
+                        onRemoveItem={handleRemoveItem}
+                        onClearCart={() => setCart([])}
+                    />
                 </div>
-                <CartSidebar
-                    cart={cart}
-                    onRemoveItem={handleRemoveItem}
-                    onClearCart={() => setCart([])}
-                />
+            )}
+
+            <CategoryFilter
+                searchTerm={searchTerm}
+                onSearchChange={setSearchTerm}
+                onSearchSubmit={() => setQuery(searchTerm)}
+            />
+
+            {/* 와이어프레임과 동일한 3열 그리드 */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
+                {filteredProducts.map((product) => (
+                    <ProductCard key={product.id} product={product} onAddToCart={handleAddToCart} />
+                ))}
             </div>
         </div>
     );

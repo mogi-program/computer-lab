@@ -1,34 +1,52 @@
 import React from 'react';
 
-export default function ShopHeader({ cartCount }) {
+export default function ShopHeader({ cartCount, onToggleCart }) {
+    const menus = ['모든 부품', '커뮤니티', '주변 기기', '나만의 컴퓨터', 'PC추천'];
+
     return (
-        <header style={styles.header}>
-            <div>
-                <h1 style={styles.title}>🖥️ TECH STORE 완제품 PC관</h1>
-                <p style={styles.subtitle}>전문 엔지니어가 조립하고 테스트한 고성능 완제품 PC</p>
+        <header style={styles.wrapper}>
+            <div style={styles.topBar}>
+                <div style={{ width: '180px' }} />
+                <h1 style={styles.logo}>로고</h1>
+                <div style={styles.utilGroup}>
+                    <button style={styles.utilBtn} onClick={onToggleCart}>
+                        🛒 장바구니 ({cartCount})
+                    </button>
+                    <button style={styles.utilBtn} onClick={() => alert('로그인 창 열기')}>
+                        👤 로그인
+                    </button>
+                </div>
             </div>
-            <div style={styles.badge}>장바구니: {cartCount}개</div>
+            <nav style={styles.navBar}>
+                {menus.map((menu) => (
+                    <span key={menu} style={styles.menuItem}>{menu}</span>
+                ))}
+            </nav>
         </header>
     );
 }
 
 const styles = {
-    header: {
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        padding: '20px 32px',
-        backgroundColor: '#1e293b',
-        color: '#fff',
-        borderRadius: '12px',
-        marginBottom: '24px',
-    },
-    title: { margin: 0, fontSize: '24px' },
-    subtitle: { margin: '6px 0 0', color: '#94a3b8', fontSize: '14px' },
-    badge: {
-        backgroundColor: '#3b82f6',
-        padding: '8px 16px',
+    wrapper: { borderBottom: '1px solid #e2e8f0', marginBottom: '20px', backgroundColor: '#fff' },
+    topBar: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0' },
+    logo: { margin: 0, fontSize: '26px', fontWeight: 'bold' },
+    utilGroup: { display: 'flex', gap: '8px' },
+    utilBtn: {
+        padding: '8px 14px',
         borderRadius: '20px',
-        fontWeight: 'bold',
+        border: '1px solid #cbd5e1',
+        backgroundColor: '#fff',
+        cursor: 'pointer',
+        fontSize: '13px',
     },
+    navBar: {
+        display: 'flex',
+        gap: '28px',
+        padding: '12px 16px',
+        borderTop: '1px solid #f1f5f9',
+        fontSize: '14px',
+        fontWeight: 'bold',
+        color: '#334155',
+    },
+    menuItem: { cursor: 'pointer' },
 };

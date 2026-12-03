@@ -3,14 +3,19 @@ import React from 'react';
 export default function ProductCard({ product, onAddToCart }) {
     return (
         <div style={styles.card}>
-            <span style={styles.tag}>{product.tag}</span>
+            <div style={styles.imageBox}>🖥️ PC 이미지</div>
             <h3 style={styles.name}>{product.name}</h3>
-            <p style={styles.category}>분류: {product.category}</p>
             <p style={styles.specs}>{product.specs}</p>
-            <div style={styles.footer}>
-                <strong style={styles.price}>{product.price.toLocaleString()}원</strong>
-                <button style={styles.addBtn} onClick={() => onAddToCart(product)}>
-                    장바구니 담기
+            <p style={styles.price}>가격 : {product.price.toLocaleString()}원</p>
+            <div style={styles.btnRow}>
+                <button
+                    style={styles.btn}
+                    onClick={() => alert(`'${product.name}' 바로 구매를 진행합니다.`)}
+                >
+                    구매
+                </button>
+                <button style={styles.btn} onClick={() => onAddToCart(product)}>
+                    장바구니
                 </button>
             </div>
         </div>
@@ -19,46 +24,35 @@ export default function ProductCard({ product, onAddToCart }) {
 
 const styles = {
     card: {
-        border: '1px solid #e2e8f0',
-        borderRadius: '12px',
-        padding: '20px',
+        border: '1px solid #64748b',
+        borderRadius: '4px',
+        padding: '18px',
+        textAlign: 'center',
         backgroundColor: '#fff',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
     },
-    tag: {
-        alignSelf: 'flex-start',
-        backgroundColor: '#dbeafe',
-        color: '#1d4ed8',
-        padding: '4px 10px',
-        borderRadius: '6px',
-        fontSize: '12px',
-        fontWeight: 'bold',
-    },
-    name: { margin: '12px 0 4px', fontSize: '18px' },
-    category: { margin: '0 0 12px', fontSize: '13px', color: '#64748b' },
-    specs: {
-        backgroundColor: '#f8fafc',
-        padding: '10px',
-        borderRadius: '6px',
-        fontSize: '13px',
-        color: '#334155',
-        lineHeight: '1.5',
-    },
-    footer: {
+    imageBox: {
+        height: '140px',
+        backgroundColor: '#f1f5f9',
+        border: '1px solid #cbd5e1',
         display: 'flex',
-        justifyContent: 'space-between',
         alignItems: 'center',
-        marginTop: '16px',
+        justifyContent: 'center',
+        color: '#64748b',
+        marginBottom: '14px',
     },
-    price: { fontSize: '18px', color: '#0f172a' },
-    addBtn: {
-        backgroundColor: '#0f172a',
+    name: { margin: '0 0 10px', fontSize: '17px' },
+    specs: { margin: '0 0 14px', fontSize: '13px', color: '#475569', lineHeight: '1.5' },
+    price: { margin: '0 0 16px', fontWeight: 'bold', fontSize: '15px' },
+    btnRow: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' },
+    btn: {
+        padding: '11px 0',
+        backgroundColor: '#27272a',
         color: '#fff',
         border: 'none',
-        padding: '10px 14px',
-        borderRadius: '8px',
+        borderRadius: '4px',
         cursor: 'pointer',
         fontWeight: 'bold',
     },
